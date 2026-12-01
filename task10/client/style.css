@@ -1,0 +1,52 @@
+:root {
+    --bg: #f4f6fb; --panel: #ffffff; --text: #1f2937; --muted: #6b7280;
+    --border: #e5e7eb; --accent: #2563eb; --income: #16a34a; --expense: #dc2626;
+}
+[data-theme="dark"] {
+    --bg: #111827; --panel: #1f2937; --text: #f3f4f6; --muted: #9ca3af;
+    --border: #374151; --accent: #3b82f6; --income: #4ade80; --expense: #f87171;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 16px 24px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+main { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+.hint { color: var(--muted); font-size: 13px; margin: 8px 0 16px; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.card span { color: var(--muted); font-size: 13px; }
+.card strong { font-size: 22px; }
+.card.income strong { color: var(--income); }
+.card.expense strong { color: var(--expense); }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.columns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .columns { grid-template-columns: 1fr; } .summary { grid-template-columns: 1fr; } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+form label { margin-bottom: 10px; }
+input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 14px; }
+button { padding: 9px 14px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-size: 14px; cursor: pointer; }
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button:hover { filter: brightness(1.1); }
+.row { display: flex; gap: 8px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+tr.income td:first-child { border-left: 4px solid var(--income); }
+tr.expense td:first-child { border-left: 4px solid var(--expense); }
+tr.income .amount, tr.income .type { color: var(--income); font-weight: 600; }
+tr.expense .amount, tr.expense .type { color: var(--expense); font-weight: 600; }
+td.actions { white-space: nowrap; }
+td.actions button { padding: 4px 8px; background: transparent; border: 1px solid var(--border); }
+.empty { text-align: center; color: var(--muted); padding: 20px; }
+
+.message { position: fixed; right: 20px; bottom: 20px; max-width: 340px; padding: 12px 18px; border-radius: 8px; color: #fff; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+.message.show { opacity: 1; transform: none; }
+.message.success { background: var(--income); }
+.message.error { background: var(--expense); }

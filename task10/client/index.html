@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый трекер</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>💰 Финансовый трекер</h1>
+    <button id="theme-toggle" type="button">🌙 Тёмная</button>
+</header>
+
+<main>
+    <section class="summary">
+        <div class="card income"><span>Доходы</span><strong id="sum-income">0.00</strong></div>
+        <div class="card expense"><span>Расходы</span><strong id="sum-expense">0.00</strong></div>
+        <div class="card balance"><span>Баланс</span><strong id="sum-balance">0.00</strong></div>
+    </section>
+    <p class="hint">Сводка считается на фронтенде по текущей выборке (с учётом фильтров).</p>
+
+    <section class="panel">
+        <h2>Фильтры</h2>
+        <div class="filters">
+            <label>Тип
+                <select id="filter-type">
+                    <option value="">Все</option>
+                    <option value="income">Доходы</option>
+                    <option value="expense">Расходы</option>
+                </select>
+            </label>
+            <label>Категория
+                <select id="filter-category"><option value="">Все категории</option></select>
+            </label>
+            <label>С <input type="date" id="filter-from"></label>
+            <label>По <input type="date" id="filter-to"></label>
+            <button id="filters-apply" type="button">Применить</button>
+            <button id="filters-reset" type="button" class="secondary">Сбросить</button>
+        </div>
+    </section>
+
+    <div class="columns">
+        <section class="panel">
+            <h2 id="form-title">Новая операция</h2>
+            <form id="transaction-form" novalidate>
+                <label>Тип
+                    <select id="form-type">
+                        <option value="expense">Расход</option>
+                        <option value="income">Доход</option>
+                    </select>
+                </label>
+                <label>Категория <select id="form-category"></select></label>
+                <label>Сумма <input type="number" id="form-amount" step="0.01" min="0.01" placeholder="0.00"></label>
+                <label>Дата <input type="date" id="form-date"></label>
+                <label>Комментарий <input type="text" id="form-comment" maxlength="200" placeholder="Необязательно"></label>
+                <div class="row">
+                    <button id="form-submit" type="submit">Добавить операцию</button>
+                    <button id="form-cancel" type="button" class="secondary" hidden>Отмена</button>
+                </div>
+            </form>
+
+            <h2>Своя категория</h2>
+            <form id="category-form" novalidate>
+                <label>Название <input type="text" id="category-name" maxlength="50" placeholder="Например: Кофе"></label>
+                <label>Тип
+                    <select id="category-type">
+                        <option value="expense">Расход</option>
+                        <option value="income">Доход</option>
+                    </select>
+                </label>
+                <button type="submit">Создать категорию</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Операции</h2>
+            <table>
+                <thead>
+                <tr><th>Дата</th><th>Категория</th><th>Тип</th><th>Комментарий</th><th>Сумма</th><th></th></tr>
+                </thead>
+                <tbody id="transactions-body"></tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<div id="message" class="message"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
