@@ -1,0 +1,55 @@
+### 1. GET все категории
+GET http://localhost:3001/categories
+
+### 2. POST новая категория
+POST http://localhost:3001/categories
+Content-Type: application/json
+
+{
+  "name": "Развлечения",
+  "type": "expense"
+}
+
+### 3. GET все операции
+GET http://localhost:3001/transactions
+
+### 4. GET с фильтрами
+GET http://localhost:3001/transactions?type=expense&from=2026-01-01&to=2026-12-31
+
+### 5. POST операция
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": 500,
+  "category_id": 1,
+  "date": "2026-12-01",
+  "comment": "Обед"
+}
+
+### 6. PUT обновить операцию
+PUT http://localhost:3001/transactions/1
+Content-Type: application/json
+
+{
+  "amount": 600,
+  "category_id": 1,
+  "date": "2026-12-01",
+  "comment": "Обед в кафе"
+}
+
+### 7. DELETE удалить операцию
+DELETE http://localhost:3001/transactions/1
+
+### 8. DELETE несуществующий id → 404
+DELETE http://localhost:3001/transactions/9999
+
+### 9. POST невалидный amount → 400
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": -5,
+  "category_id": 1,
+  "date": "2026-12-01"
+}
