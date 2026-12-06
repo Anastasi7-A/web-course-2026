@@ -1,0 +1,267 @@
+:root {
+    --bg: #f5f3ec;
+    --panel: #fffdf7;
+    --ink: #182420;
+    --muted: #6d7a72;
+    --line: #e3ded0;
+    --accent: #1d5c4d;
+    --accent-ink: #ffffff;
+    --income: #177847;
+    --expense: #bf4136;
+    --glow-a: rgba(29, 92, 77, 0.14);
+    --glow-b: rgba(191, 65, 54, 0.10);
+    --shadow: 0 14px 34px rgba(24, 36, 32, 0.10);
+}
+[data-theme='dark'] {
+    --bg: #0d1512;
+    --panel: #14201b;
+    --ink: #ece9df;
+    --muted: #93a29a;
+    --line: #24352d;
+    --accent: #63c9a4;
+    --accent-ink: #0d1512;
+    --income: #5fd39a;
+    --expense: #f08a7d;
+    --glow-a: rgba(99, 201, 164, 0.12);
+    --glow-b: rgba(240, 138, 125, 0.08);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+            radial-gradient(52rem 30rem at 12% -8%, var(--glow-a), transparent 62%),
+            radial-gradient(40rem 26rem at 96% 12%, var(--glow-b), transparent 60%),
+            repeating-linear-gradient(0deg, transparent 0 34px, var(--line) 34px 35px),
+            repeating-linear-gradient(90deg, transparent 0 34px, var(--line) 34px 35px);
+    opacity: 0.5;
+    mask-image: linear-gradient(#000 0%, transparent 78%);
+    pointer-events: none;
+}
+
+h1, h2, .brand, .card strong { font-family: var(--font-display), var(--font-body), sans-serif; }
+h2 { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; margin: 0 0 14px; }
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 18px; margin-left: auto; }
+.nav a {
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 2px;
+    transition: color 0.2s ease;
+}
+.nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    transition: right 0.25s ease;
+}
+.nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
+.nav a:hover::after, .nav a[aria-current='page']::after { right: 0; }
+.theme-toggle {
+    padding: 6px 10px;
+    font-size: 15px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+.stack { display: grid; gap: 18px; }
+.hint { color: var(--muted); font-size: 13px; margin: -6px 0 0; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px 18px;
+    box-shadow: var(--shadow);
+    animation: rise 0.55s ease both;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:hover { transform: translateY(-4px); }
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--accent);
+}
+.card.income::before { background: var(--income); }
+.card.expense::before { background: var(--expense); }
+.card span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+.card strong { display: block; margin-top: 6px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.card.income strong { color: var(--income); }
+.card.expense strong { color: var(--expense); }
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    animation: rise 0.55s ease both;
+}
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.panel-head h2 { margin: 0; }
+.btn-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+.btn-link:hover { text-decoration: underline; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+form label { margin-bottom: 12px; }
+input, select {
+    padding: 9px 11px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow-a);
+}
+button {
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.row { display: flex; gap: 10px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
+tbody tr { animation: rise 0.45s ease both; transition: background 0.18s ease; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+tr.income td:first-child { border-left: 4px solid var(--income); }
+tr.expense td:first-child { border-left: 4px solid var(--expense); }
+tr.income .amount, tr.income .type { color: var(--income); font-weight: 700; }
+tr.expense .amount, tr.expense .type { color: var(--expense); font-weight: 700; }
+td.comment { color: var(--muted); }
+td.actions { white-space: nowrap; }
+.icon-btn {
+    display: inline-block;
+    padding: 4px 8px;
+    margin-right: 4px;
+    font-size: 14px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.icon-btn:hover { transform: scale(1.12); border-color: var(--accent); }
+.empty { text-align: center; color: var(--muted); padding: 26px; }
+
+.add-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 50;
+    max-width: 360px;
+    padding: 13px 18px;
+    border-radius: 11px;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    animation: toast-in 0.3s ease both;
+}
+.toast.success { background: var(--income); }
+.toast.error { background: var(--expense); }
+
+.site-footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 24px 34px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+    .summary, .add-grid { grid-template-columns: 1fr; }
+    .site-header { flex-wrap: wrap; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
