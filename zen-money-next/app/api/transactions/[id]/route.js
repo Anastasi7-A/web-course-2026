@@ -2,6 +2,31 @@ import { NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { validateTransaction } from '@/lib/validate';
 
+export async function GET(request, { params }) {
+    try {
+        const { id } = await params;
+        const numId = Number(id);
+        if (!Number.isInteger(numId)) {
+            return NextResponse.json({ error: 'id должен быть целым числом' }, { status: 400 });
+        }
+
+        const row = db
+            .prepare(
+                `SELECT t.*, c.name AS category_name, c.type AS category_type
+         FROM transactions t
+         JOIN categories c ON c.id = t.category_id
+         WHERE t.id = ?`
+            )
+            .get(numId);
+        if (!row) {
+            return NextResponse.json({ error: `Операция с id=${numId} не найдена` }, { status: 404 });
+        }
+        return NextResponse.json(row);
+    } catch (err) {
+        return NextResponse.json({ error: err.message }, { status: 500 });
+    }
+}
+
 export async function PUT(request, { params }) {
     try {
         const { id } = await params;

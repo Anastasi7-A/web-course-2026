@@ -35,3 +35,5 @@ export const updateTransaction = (id, t) =>
 
 export const deleteTransaction = (id) =>
     request(`/api/transactions/${id}`, { method: 'DELETE' });
+
+export const getTransaction = (id) => request(`/api/transactions/${id}`);

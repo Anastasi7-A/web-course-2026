@@ -154,7 +154,7 @@ export default function TransactionsView() {
                                     {t.category_type === 'income' ? '+' : '−'}{t.amount.toFixed(2)}
                                 </td>
                                 <td className="actions">
-                                    <Link className="icon-btn" href={`/add?id=${t.id}`} title="Редактировать">✏️</Link>
+                                    <Link className="icon-btn" href={`/transaction/${t.id}`} title="Подробнее">👁️</Link>
                                     <button type="button" className="icon-btn" onClick={() => remove(t.id)} title="Удалить">🗑️</button>
                                 </td>
                             </tr>

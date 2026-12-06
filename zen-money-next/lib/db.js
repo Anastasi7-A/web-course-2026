@@ -1,7 +1,11 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 
-const DB_PATH = process.env.DB_PATH || path.join(process.cwd(), 'zen-money.db');
+const DB_PATH =
+    process.env.DB_PATH ||
+    (process.env.VERCEL
+        ? path.join('/tmp', 'zen-money.db')
+        : path.join(process.cwd(), 'zen-money.db'));
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS categories (
