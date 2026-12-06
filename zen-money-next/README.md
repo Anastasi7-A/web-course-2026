@@ -179,8 +179,8 @@ Express был отдельным процессом на своём порту 
 отдельный сервер не поднимается, и деплоится всё как единое целое.
 
 ### Деплой на Vercel
-- Репозиторий: https://github.com/ТВОЙ-АККАУНТ/web-course-2026 (подставить свой)
-- Деплой: https://ТВОЙ-ПРОЕКТ.vercel.app (подставить свой)
+- Репозиторий: https://github.com/Anastasi7-A/web-course-2026 
+- Деплой: https://zen-money-next.vercel.app
 - Настройки Vercel: Root Directory = `zen-money-next`, Framework Preset = Next.js,
   сборка стандартная (`next build`). Вся серверная логика внутри приложения,
   поэтому задеплоенная версия работает полноценно: реальные CRUD-операции
