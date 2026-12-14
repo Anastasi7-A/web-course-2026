@@ -1,0 +1,115 @@
+<main class="shell">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="8" />
+        <path d="M10 16.5l4.2 4.3L22 12" />
+      </svg>
+      <div>
+        <h1>{{ title }}</h1>
+        <p class="tagline">{{ today }} · standalone-компонент · DI-сервис</p>
+      </div>
+    </div>
+
+    <div class="progress" *ngIf="stats.total > 0">
+      <div class="progress-meta">
+        <span>готово {{ stats.done }} из {{ stats.total }}</span>
+        <strong>{{ progress }}%</strong>
+      </div>
+      <div class="bar"><i [style.width.%]="progress"></i></div>
+    </div>
+  </header>
+
+  <form class="add" (ngSubmit)="add()">
+    <input
+      class="add-input"
+      [(ngModel)]="newTitle"
+      name="newTitle"
+      placeholder="Что нужно сделать?"
+      autocomplete="off"
+      maxlength="120"
+    />
+    <button class="btn primary" type="submit" [disabled]="!newTitle.trim()">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
+      Добавить
+    </button>
+  </form>
+
+  <section class="toolbar" *ngIf="stats.total > 0">
+    <label class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
+      <input [(ngModel)]="query" placeholder="Поиск по задачам…" autocomplete="off" />
+    </label>
+
+    <select class="sort" [(ngModel)]="sort" aria-label="Сортировка">
+      <option value="new">Сначала новые</option>
+      <option value="old">Сначала старые</option>
+      <option value="title">По алфавиту</option>
+      <option value="active">Сначала активные</option>
+    </select>
+
+    <div class="chips">
+      <button
+        *ngFor="let f of filters"
+        type="button"
+        class="chip"
+        [class.active]="filter === f.id"
+        (click)="filter = f.id"
+      >
+        {{ f.label }} <em>{{ countFor(f.id) }}</em>
+      </button>
+    </div>
+  </section>
+
+  <p class="empty" *ngIf="visible.length === 0">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="8" y="6" width="32" height="36" rx="6" />
+      <path d="M16 18h16M16 26h10" />
+    </svg>
+    {{ stats.total === 0 ? 'Список пуст — добавь первую задачу сверху.' : 'Ничего не найдено. Измени фильтр или поисковый запрос.' }}
+  </p>
+
+  <ul class="list" *ngIf="visible.length > 0">
+    <li
+      *ngFor="let todo of visible; trackBy: trackById; let i = index"
+      class="item"
+      [class.done]="todo.done"
+      [style.animationDelay.ms]="i * 45"
+    >
+      <label class="check">
+        <input type="checkbox" [checked]="todo.done" (change)="toggle(todo)" />
+        <span class="box" aria-hidden="true">
+          <svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.4 2.4L9.5 3.6" /></svg>
+        </span>
+      </label>
+
+      <div class="body" *ngIf="editingId !== todo.id">
+        <span class="title">{{ todo.title }}</span>
+        <span class="meta">{{ fmtDate(todo.createdAt) }}</span>
+      </div>
+
+      <form class="edit" *ngIf="editingId === todo.id" (ngSubmit)="saveEdit()">
+        <input [(ngModel)]="editTitle" name="editTitle" maxlength="120" (keyup.escape)="cancelEdit()" />
+        <button class="btn small primary" type="submit" [disabled]="!editTitle.trim()">OK</button>
+        <button class="btn small ghost" type="button" (click)="cancelEdit()">Отмена</button>
+      </form>
+
+      <div class="actions" *ngIf="editingId !== todo.id">
+        <button class="icon" type="button" title="Переименовать" (click)="startEdit(todo)">✎</button>
+        <button class="icon danger" type="button" title="Удалить" (click)="remove(todo)">🗑</button>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="foot" *ngIf="stats.total > 0">
+    <span>осталось {{ stats.active }}</span>
+    <button class="btn ghost" type="button" (click)="clearDone()" [disabled]="stats.done === 0">
+      Убрать выполненные ({{ stats.done }})
+    </button>
+  </footer>
+
+  <div class="toast" *ngIf="undo" role="status">
+    <span>{{ undo.label }}</span>
+    <button type="button" (click)="restore()">Отменить</button>
+  </div>
+</main>
